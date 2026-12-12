@@ -1,6 +1,13 @@
+
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import {
+  useActionState,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   sendContactMessage,
   type ContactFormState,
@@ -19,10 +26,21 @@ export default function ContactForm() {
 
   const formRef = useRef<HTMLFormElement>(null);
 
+  const handleSuccess = useCallback(() => {
+    formRef.current?.reset();
+  }, []);
+
   return (
-    <form ref={formRef} action={formAction} className="grid gap-6">
-      <div className="grid gap-2">
-        <label htmlFor="name">Name</label>
+    <form
+      ref={formRef}
+      action={formAction}
+      className="grid w-full min-w-0 gap-6"
+    >
+      {/* Name */}
+      <div className="grid min-w-0 gap-2">
+        <label htmlFor="name" className="text-base text-white">
+          Name
+        </label>
 
         <input
           id="name"
@@ -31,7 +49,7 @@ export default function ContactForm() {
           required
           minLength={2}
           placeholder="Your name"
-          className="rounded-md border p-3"
+          className="box-border w-full min-w-0 rounded-md border border-gray-400 bg-transparent p-3 text-base text-white outline-none transition-colors focus:border-blue-500"
           aria-describedby={
             state.errors?.name ? "name-error" : undefined
           }
@@ -44,8 +62,11 @@ export default function ContactForm() {
         )}
       </div>
 
-      <div className="grid gap-2">
-        <label htmlFor="email">Email</label>
+      {/* Email */}
+      <div className="grid min-w-0 gap-2">
+        <label htmlFor="email" className="text-base text-white">
+          Email
+        </label>
 
         <input
           id="email"
@@ -53,7 +74,7 @@ export default function ContactForm() {
           type="email"
           required
           placeholder="you@example.com"
-          className="rounded-md border p-3"
+          className="box-border w-full min-w-0 rounded-md border border-gray-400 bg-transparent p-3 text-base text-white outline-none transition-colors focus:border-blue-500"
           aria-describedby={
             state.errors?.email ? "email-error" : undefined
           }
@@ -66,8 +87,11 @@ export default function ContactForm() {
         )}
       </div>
 
-      <div className="grid gap-2">
-        <label htmlFor="message">Message</label>
+      {/* Message */}
+      <div className="grid min-w-0 gap-2">
+        <label htmlFor="message" className="text-base text-white">
+          Message
+        </label>
 
         <textarea
           id="message"
@@ -76,7 +100,7 @@ export default function ContactForm() {
           minLength={10}
           rows={6}
           placeholder="Tell me about your project..."
-          className="resize-none rounded-md border p-3"
+          className="box-border w-full min-w-0 resize-y rounded-md border border-gray-400 bg-transparent p-3 text-base text-white outline-none transition-colors focus:border-blue-500"
           aria-describedby={
             state.errors?.message ? "message-error" : undefined
           }
@@ -89,19 +113,21 @@ export default function ContactForm() {
         )}
       </div>
 
+      {/* Submit button */}
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-md bg-blue-50 hover:text-blue-600 dark:hover:text-blue-400 text-2xl px-6 py-3 text-blue-600 disabled:opacity-50"
+        className="w-full rounded-md bg-blue-50 px-6 py-3 text-lg font-medium text-blue-600 transition-colors hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-50 sm:w-fit"
       >
         {isPending ? "Sending..." : "Send Message"}
       </button>
 
+      {/* Success and error messages */}
       {state.message && (
         <FormMessage
           message={state.message}
           success={state.success}
-          onSuccess={() => formRef.current?.reset()}
+          onSuccess={handleSuccess}
         />
       )}
     </form>

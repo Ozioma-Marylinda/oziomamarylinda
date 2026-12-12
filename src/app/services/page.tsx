@@ -1,4 +1,4 @@
-import { MonitorSmartphone, LayoutTemplate, PanelsTopLeft, RefreshCw } from "lucide-react"
+import { MonitorSmartphone, LayoutTemplate, PanelsTopLeft, RefreshCw, BrainCircuit } from "lucide-react"
 
 export default function ServicePage() {
   return (
@@ -51,6 +51,16 @@ export default function ServicePage() {
               Improving existing websites with cleaner layouts, better responsiveness, and improved usability.
             </p>
           </article>
+
+          <article className="group rounded-xl border border-gray-200 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-600 hover:shadow-lg dark:border-gray-700">
+          <BrainCircuit className="mb-5 h-8 w-8 text-blue-600" />
+          <h2 className="mb-3 text-lg font-semibold text-gray-900 dark:text-white">
+            AI Application Development
+          </h2>
+          <p className="text-sm leading-7 text-gray-600 dark:text-gray-400">
+            Building AI-powered applications by integrating AI models and APIs into software products to deliver intelligent features, automate tasks, and solve real-world problems.
+          </p>
+        </article>
 
     </div>
       </section>
